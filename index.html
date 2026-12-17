@@ -10375,13 +10375,14 @@ document.addEventListener('DOMContentLoaded',set);})();
 </script>
 <style id="kgAskCss">
 #kgAskOv{position:fixed;inset:0;z-index:100000;background:rgba(10,22,44,.55);display:flex;align-items:center;justify-content:center;padding:20px;-webkit-tap-highlight-color:transparent}
-#kgAskOv .kgAskCard{width:100%;max-width:420px;background:#fff;border-radius:26px;padding:30px 24px 24px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+#kgAskOv .kgAskCard{position:relative;width:100%;max-width:420px;background:#fff;border-radius:26px;padding:30px 24px 24px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.3)}
 #kgAskOv .kgAskIco{font-size:44px;line-height:1;margin-bottom:12px}
 #kgAskOv .kgAskT{font-size:21px;font-weight:800;color:#1d4fa8;letter-spacing:-.4px;margin:0 0 10px;word-break:keep-all}
 #kgAskOv .kgAskD{font-size:15.5px;line-height:1.6;color:#4a5466;margin:0 0 22px;word-break:keep-all}
 #kgAskOv button{display:block;width:100%;border-radius:16px;padding:15px 12px;font-size:17px;font-weight:800;letter-spacing:-.3px;cursor:pointer;font-family:inherit}
 #kgAskOv .kgAskW{background:#2f6fe0;color:#fff;border:0;box-shadow:0 6px 16px rgba(47,111,224,.35);margin-bottom:12px}
 #kgAskOv .kgAskQ{background:#fff;color:#1d4fa8;border:1.5px solid #9dbcf0}
+#kgAskOv .kgAskX{position:absolute;top:12px;right:12px;width:40px!important;height:40px;padding:0!important;border:0;border-radius:50%!important;background:#f1f4f9;color:#5b6678;font-size:22px!important;font-weight:600!important;line-height:40px;display:flex!important;align-items:center;justify-content:center}
 </style>
 <script id="kgAskJs">
 (function(){
@@ -10401,10 +10402,10 @@ document.addEventListener('DOMContentLoaded',set);})();
     close();
     var L=T[window.__inqLang]||T.ko;
     var o=document.createElement('div');o.id='kgAskOv';
-    o.innerHTML='<div class="kgAskCard" role="dialog" aria-modal="true"><div class="kgAskIco">💬</div><p class="kgAskT"></p><p class="kgAskD"></p><button type="button" class="kgAskW"></button><button type="button" class="kgAskQ"></button></div>';
+    o.innerHTML='<div class="kgAskCard" role="dialog" aria-modal="true"><button type="button" class="kgAskX" aria-label="닫기">✕</button><div class="kgAskIco">💬</div><p class="kgAskT"></p><p class="kgAskD"></p><button type="button" class="kgAskW"></button><button type="button" class="kgAskQ"></button></div>';
     o.querySelector('.kgAskT').textContent=L.t;o.querySelector('.kgAskD').textContent=L.d;
     o.querySelector('.kgAskQ').textContent=L.q;o.querySelector('.kgAskW').textContent=L.w;
-    o.addEventListener('click',function(e){if(e.target===o)close();});
+    o.addEventListener('click',function(e){if(e.target===o)close();});o.querySelector('.kgAskX').onclick=close;
     o.querySelector('.kgAskQ').onclick=function(){
       var cb=document.getElementById('inqQuick'+s);if(cb)cb.checked=true;
       if(typeof jhSyncQuick==='function')jhSyncQuick(true);
